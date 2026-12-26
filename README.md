@@ -54,6 +54,7 @@ There is no `flow.json` in the repo, so you need to create one. The import addre
 
 - `NonFungibleToken.cdc` is an older version of Flow's standard NFT interface, not original work. The current version is in [onflow/flow-nft](https://github.com/onflow/flow-nft).
 - The access control project is adapted from an exercise in Emerald Academy's [beginner Cadence course](https://github.com/emerald-dao/beginner-cadence-course).
+- `CryptoPets.cdc` follows the pattern of the CryptoPoops example in the same course.
 
 ## Licence
 
