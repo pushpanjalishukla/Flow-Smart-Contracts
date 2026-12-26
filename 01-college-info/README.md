@@ -1,47 +1,26 @@
-# College Info Contract
+# College Info
 
-## Description
+A contract that stores student names by roll number.
 
-The College Info Contract is a smart contract deployed on the Flow blockchain. It is designed to associate student names with their corresponding roll numbers and allows you to query student information based on roll numbers. This contract provides functionality for adding new student information and retrieving it.
+## Files
 
-## Getting Started
+| File | What it does |
+| --- | --- |
+| `contracts/CollegeInfoContract.cdc` | Defines a `College` struct (`studentName`, `rollNo`) and a `colleges` dictionary keyed by roll number. `addCollege` saves a record and `getCollege` returns one, or `nil` if the roll number is not found. |
+| `transactions/add_college.cdc` | Takes a student name and roll number and calls `addCollege`. |
 
-### Prerequisites
+Despite its name, each `College` record describes one student.
 
-Before using the College Info Contract, make sure you have the following:
+## Steps
 
-- Access to a Flow blockchain account or emulator for deploying and interacting with smart contracts.
-- Basic knowledge of Flow blockchain and smart contract development.
+1. Deploy `CollegeInfoContract`.
+2. Set the import address in `add_college.cdc` to the account you deployed to.
+3. Send `add_college.cdc` with a `studentName` and a `rollNo`.
 
-### Usage
+There is no script for reading records. To look one up, write a short script that calls `getCollege(rollNo:)`.
 
-1. **Deploy the College Info Contract**:
-   - Deploy the College Info Contract to the Flow blockchain.
+## Known issues
 
-2. **Adding Student Information**:
-   - Use the `addCollege` transaction to associate student names with roll numbers. Provide the student name and their corresponding roll number.
+- `addCollege` is public and does not check for an existing record, so anyone can add a student or overwrite one.
 
-3. **Querying Student Information**:
-   - Use the `getCollege` script to retrieve student information based on a roll number. Provide the roll number as the input, and the script will return the associated student name.
-
-## Program Details
-
-### Technologies Used
-
-- **Cadence**: The programming language used for Flow blockchain smart contract development.
-- **Flow Blockchain**: The underlying blockchain network for deploying and interacting with smart contracts.
-
-### Smart Contract
-
-- The College Info Contract is deployed on the Flow blockchain.
-- It provides functions for adding student information and querying student details by roll number.
-- The `addCollege` transaction associates student names with roll numbers.
-- The `getCollege` script retrieves student information based on a roll number.
-
-## Author
-
-- Pushpanjali
-
-## License
-
-This project is licensed under the [MIT License](LICENSE.md). You can find the details in the LICENSE file.
+Written in pre-1.0 Cadence. See the [main README](../README.md#cadence-version).
