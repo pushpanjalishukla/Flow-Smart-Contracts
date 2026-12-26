@@ -1,4 +1,4 @@
-// File: collectionTransaction.cdc
+// File: setup_collection.cdc
 
 import CryptoPets from 0x05
 

@@ -1,4 +1,4 @@
-// File: mintTransaction.cdc
+// File: mint_pet.cdc
 
 import NonFungibleToken from 0x06
 import CryptoPets from 0x05
